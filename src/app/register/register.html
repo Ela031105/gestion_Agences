@@ -1,0 +1,73 @@
+<div class="register-container">
+  <h2>Register</h2>
+
+  <form (ngSubmit)="register()" #form="ngForm" novalidate>
+    <!-- Username -->
+    <label for="username">Username</label>
+    <input
+      id="username"
+      name="username"
+      type="text"
+      [(ngModel)]="username"
+      required
+      minlength="3"
+      #usernameModel="ngModel"
+    />
+    @if (usernameModel.invalid && (usernameModel.touched || usernameModel.dirty)) {
+      <p class="error">
+        @if (usernameModel.errors?.['required']) { Username is required. }
+        @else if (usernameModel.errors?.['minlength']) { At least 3 characters. }
+      </p>
+    }
+
+    <!-- Password -->
+    <label for="password">Password</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      [(ngModel)]="password"
+      required
+      minlength="6"
+      #passwordModel="ngModel"
+    />
+    @if (passwordModel.invalid && (passwordModel.touched || passwordModel.dirty)) {
+      <p class="error">
+        @if (passwordModel.errors?.['required']) { Password is required. }
+        @else if (passwordModel.errors?.['minlength']) { At least 6 characters. }
+      </p>
+    }
+
+    <!-- Confirm Password -->
+    <label for="confirmPassword">Confirm Password</label>
+    <input
+      id="confirmPassword"
+      name="confirmPassword"
+      type="password"
+      [(ngModel)]="confirmPassword"
+      required
+      #confirmModel="ngModel"
+    />
+    @if (confirmModel.touched || confirmModel.dirty) {
+      <p class="error">
+        @if (!confirmPassword) { Please confirm your password. }
+        @else if (password !== confirmPassword) { Passwords do not match. }
+      </p>
+    }
+
+    <!-- Backend/API messages -->
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+    @if (successMessage) {
+      <p class="success">{{ successMessage }}</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="form.invalid || password !== confirmPassword"
+    >
+      Register
+    </button>
+  </form>
+</div>

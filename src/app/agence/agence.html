@@ -1,0 +1,178 @@
+<!-- LOGIN POPUP -->
+@if (showLoginPopup) {
+  <div class="popup-backdrop">
+    <div class="popup-box">
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button [class.active]="activeTab === 'login'" (click)="activeTab = 'login'">Login</button>
+      <button [class.active]="activeTab === 'register'" (click)="activeTab = 'register'">Register</button>
+    </div>
+
+    <!-- Login form -->
+    @if (activeTab === 'login') {
+      <app-login 
+      (success)="onLoginSuccess($event)"
+          (requestRegister)="activeTab = 'register'"></app-login>
+    }
+
+    <!-- Register form -->
+    @if (activeTab === 'register') {
+      <app-register 
+        (success)="onRegisterSuccess($event)">
+
+      </app-register>
+    }
+
+</div>
+    </div>
+}
+<div class="page">
+<header class="header">
+  
+<div class="container header_top">
+    <div class="brand">    
+      <img class="brand__logo"  >
+    <h1>GlobalNet Agences</h1>
+    </div>
+    <nav class="nav">
+      <a class="nav__link" href="#agences-section">Agences</a>
+      <a class="nav__link" href="#contact">Contact</a>
+
+    @if (isLoggedIn) {
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      }     
+    @else {
+        <button class="login-btn" (click)="showLoginPopup = true">Login</button>
+     }
+     </nav>
+</div>
+
+  <div class="header-banner">
+  <img class="banner-img">
+      <div class="banner-overlay">
+        <h2 class="banner-title">GlobalNet Agences</h2>
+        <p class="banner-subtitle">Trouver nos agences partout en Tunisie</p>
+      </div>
+  </div>
+
+</header>
+
+<!-- ADD NEW AGENCE (ADMIN ONLY) -->
+@if (isAdmin) {
+  <div class="add-form">
+
+    <input type="text"
+           placeholder="Nom"
+           [(ngModel)]="newAgence.nom"
+           required minlength="3"
+           #nom="ngModel">
+
+    @if (nom.invalid && nom.touched) {
+      <div class="error">
+        Le nom est obligatoire (min 3 caractères)
+      </div>
+    }
+
+    <input type="text"
+           placeholder="Ville"
+           [(ngModel)]="newAgence.ville"
+           required
+           #ville="ngModel">
+
+    @if (ville.invalid && ville.touched) {
+      <div class="error">
+        La ville est obligatoire
+      </div>
+    }
+
+    <button (click)="addAgence()" [disabled]="nom.invalid || ville.invalid">
+      Ajouter
+    </button>
+
+  </div>
+}
+
+<hr>
+
+<!-- EDIT AGENCE -->
+@if (isAdmin && editAgence.id) {
+  <div class="edit-form">
+    <h3>Modifier Agence</h3>
+
+    <input type="text"
+           [(ngModel)]="editAgence.nom"
+           placeholder="Nom"
+           required minlength="3"
+           #editNom="ngModel">
+
+    @if (editNom.invalid && editNom.touched) {
+      <div class="error">
+        Le nom est obligatoire (min 3 caractères)
+      </div>
+    }
+
+    <input type="text"
+           [(ngModel)]="editAgence.ville"
+           placeholder="Ville"
+           required
+           #editVille="ngModel">
+
+    @if (editVille.invalid && editVille.touched) {
+      <div class="error">
+        La ville est obligatoire
+      </div>
+    }
+
+    <button (click)="updateAgence()" [disabled]="editNom.invalid || editVille.invalid">
+      Enregistrer
+    </button>
+    <button (click)="cancelEdit()">Annuler</button>
+
+  </div>
+}
+
+<hr>
+
+<!-- AGENCES CARDS -->
+<div class="cards-container" id="agences-section">
+
+  @for (agence of agences; track agence.id) {
+    <div class="agence-card">
+      <h3>{{ agence.nom }}</h3>
+      <p>Ville: {{ agence.ville }}</p>
+
+      @if (isAdmin) {
+        <button (click)="startEdit(agence)">Modifier</button>
+        <button (click)="deleteAgence(agence.id!)">Supprimer</button>
+      }
+    </div>
+  }
+
+  @empty {
+    <p>No agencies available yet.</p>
+  }
+
+</div>
+</div>
+
+<footer class="site-footer" id="contact">
+  <div class="container footer">
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <ul class="contact-list">
+        <li><strong>Téléphone:</strong> +216 71 000 000</li>
+        <li><strong>Email:</strong> support@globalnet.tn</li>
+        <li><strong>Adresse:</strong> Ariana, Tunisie</li>
+      </ul>
+    </div>
+
+  
+ 
+
+<div class="footer__bottom">
+    <a class="back-to-top" href="#">↑ Retour en haut</a>
+    <span>© {{ currentYear }} GlobalNet — Tous droits réservés.</span>
+  </div>
+  </div>
+</footer>

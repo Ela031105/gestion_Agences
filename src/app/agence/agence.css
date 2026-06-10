@@ -1,0 +1,408 @@
+/* =========================================================
+   GlobalNet Agences – Clean CSS (HTML untouched)
+   – Header (wider), Logo visible (CSS background),
+   – Banner as CSS background,
+   – Forms with clear "cadre",
+   – Cards with borders + hover,
+   – Footer styled like example (dark + lime accent).
+   ========================================================= */
+
+/* -------------------------
+   0) Theme Tokens
+------------------------- */
+:root{
+  /* Brand */
+  --brand-orange: #f26722; /* close to your logo color */
+  --brand-orange-dark: #d45516;
+  --primary: #1e88e5;
+  --primary-dark: #1565c0;
+
+  /* Neutral */
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --soft: #f8fafc;
+
+  /* Footer example styling */
+  --footer-bg: #0f172a;        /* deep navy */
+  --footer-ink: #e5e7eb;       /* light text */
+  --footer-muted: #cbd5e1;
+  --footer-accent: #b3cf3c;    /* lime accent line */
+
+  /* Layout */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-md: 0 12px 30px rgba(0,0,0,0.12);
+  --header-h: 74px;            /* approximate sticky header height */
+}
+
+/* -------------------------
+   1) Base / Reset (light)
+------------------------- */
+*,
+*::before,
+*::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  color: var(--ink);
+  background: #f7f9fc;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji, sans-serif;
+  line-height: 1.45;
+}
+img{ max-width: 100%; height: auto; display: block; }
+.container{ max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Anchor targets should account for sticky header */
+#agences-section, #contact{ scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* Soft HR */
+hr{ border: none; border-top: 1px solid var(--line); margin: 18px 0; }
+
+/* -------------------------
+   2) Header (top bar + banner)
+------------------------- */
+
+/* Wrapper header */
+.header{
+  position: sticky;       /* keep in view; remove if not desired */
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Your HTML: <div class="container header_top"> ... */
+.container.header_top{
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;   /* slightly taller/wider like you asked */
+}
+
+/* Brand: logo + title */
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* IMPORTANT: Your HTML uses <img class="brand__logo">.
+   We'll use it as a decorative box with a CSS background.
+   No <img src> required (works with Angular assets).
+*/
+.brand__logo{
+  width: 160px;           /* adjust to taste */
+  height: 56px;
+  background-image: url('header2.jpg'); /* <-- put the provided logo file here */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: left center;
+
+  /* If an empty <img> shows a default broken icon in some browsers,
+     this padding-box will ensure the background is what you see. */
+  display: block;
+}
+
+/* Title */
+.brand h1{
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--brand-orange);
+  letter-spacing: .2px;
+}
+
+/* Nav */
+.nav{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.nav__link{
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.nav__link:hover{ background: rgba(30,136,229,0.10); }
+
+/* Auth buttons */
+.login-btn,
+.logout-btn{
+  background: #0f172a !important; /* ensure visibility over previous styles */
+  color: #ffffff !important;
+  border: 2px solid #111827 !important;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.login-btn:hover,
+.logout-btn:hover{
+  background: #111827 !important;
+}
+
+
+/* Banner area */
+.header-banner{
+  position: relative;
+  width: 100%;
+  height: 280px;  /* 240–360 looks good */
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  /* Use CSS background so Angular doesn't need <img src> */
+  background: url('map3.jpg') center/cover no-repeat;
+}
+
+/* Keep your <img class="banner-img"> in DOM but don’t display it */
+.banner-img{ display: none !important; }
+
+/* Overlay text */
+.banner-overlay{
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 6px;
+  color: #fff;
+  padding: 0 30px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+.banner-title{ margin: 0; font-size: 2rem; font-weight: 800; }
+.banner-subtitle{ margin: 0; font-size: 1.05rem; opacity: .95; }
+
+/* -------------------------
+   3) Forms: Add / Edit (cadre)
+------------------------- */
+.add-form,
+.edit-form{
+  max-width: 900px;
+  margin: 18px auto;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+
+  display: grid;
+  gap: 12px;
+}
+
+/* Grid widths (no HTML changes) */
+.add-form{ grid-template-columns: 1fr 1fr auto; }
+.edit-form{ grid-template-columns: 1fr 1fr auto auto; }
+
+
+.add-form input[type="text"],
+.edit-form input[type="text"]{
+  border: 2px solid #0f172a;   /* dark, always visible */
+  background: #ffffff;
+  color: #111827;
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  box-shadow: none;            /* remove glow by default */
+}
+
+.add-form input[type="text"]:focus,
+.edit-form input[type="text"]:focus{
+  border-color: #0f172a;
+  box-shadow: 0 0 0 2px rgba(15,23,42,0.15);
+}
+
+
+
+.add-form button,
+.edit-form button{
+  background: #0f172a;         /* dark background so they show */
+  color: #ffffff;
+  border: 2px solid #111827;   /* visible border */
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.add-form button:hover,
+.edit-form button:hover{
+  background: #111827;
+}
+
+.add-form button[disabled],
+.edit-form button[disabled]{ opacity: .55; cursor: not-allowed; }
+
+.error{
+  grid-column: 1 / -1;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: .95rem;
+}
+
+/* -------------------------
+   4) Cards grid (cadre + hover)
+------------------------- */
+.cards-container{
+  max-width: 1200px;
+  margin: 20px auto 32px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.agence-card{
+  border: 2px solid #0f172a;   /* dark border */
+  border-radius: 12px;
+  background: #ffffff;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.agence-card:hover{
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.agence-card h3{ margin: 0; font-size: 1.15rem; color: var(--brand-orange); font-weight: 800; }
+.agence-card p{ margin: 0; color: var(--muted); }
+
+.agence-card button{
+  width: fit-content;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #0f172a; 
+  color: #fff; font-weight: 700;
+  cursor: pointer;
+}
+.agence-card button + button{ margin-left: 8px; }
+.agence-card button:hover{ background: var(--primary-dark);
+color: #1e88e5; }
+
+/* -------------------------
+   5) Footer – “like the example” (dark + lime bar + right copyright)
+------------------------- */
+.site-footer{
+  background: #0b1220 !important;         /* deep navy */
+  color: #e5e7eb !important;
+  border-top: none !important;
+}
+
+/* Outer container grid */
+
+.site-footer .container.footer{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important; /* 2 columns like example */
+  gap: 28px !important;
+}
+
+
+/* Each column */
+
+.site-footer .footer__col h4{
+  margin: 0 0 12px 0 !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  color: #e5e7eb !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+
+/* Lime accent bar after the heading (like screenshot) */
+.site-footer .footer__col h4::after{
+  content: "" !important;
+  width: 56px !important;
+  height: 4px !important;
+  background: #cf7e3c !important; /* lime accent */
+  display: inline-block !important;
+  border-radius: 999px !important;
+}
+
+
+/* Lists */
+.site-footer .contact-list{
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #e5e7eb !important;
+}
+
+.site-footer .contact-list li{ margin: 8px 0 !important; }
+.site-footer .contact-list strong{ color: #cbd5e1 !important; }
+
+
+/* Bottom row – copyright right, back-to-top left */
+.footer__bottom{
+  
+grid-column: 1 / -1 !important;
+  border-top: 1px solid rgba(255,255,255,0.08) !important;
+  margin-top: 6px !important;
+  padding-top: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  color: #cbd5e1 !important;
+  font-size: 0.95rem !important;
+}
+
+
+.site-footer .back-to-top{
+  color: #e5e7eb !important;
+  text-decoration: none !important;
+  font-weight: 800 !important;
+}
+.site-footer .back-to-top:hover{ text-decoration: underline !important; }
+
+
+/* If that removed inner .footer block still appears in some build, treat as a simple column */
+.site-footer .container.footer > .footer{
+  display: block !important;
+  background: transparent !important;
+  color: #e5e7eb !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+
+/* -------------------------
+   6) Responsive tweaks
+------------------------- */
+@media (max-width: 900px){
+  .container.header_top{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .banner-title{ font-size: 1.6rem; }
+  .banner-subtitle{ font-size: 1rem; }
+
+  .add-form, .edit-form{ grid-template-columns: 1fr; }
+
+  .site-footer .container.footer{
+    grid-template-columns: 1fr; /* stack columns on mobile */
+  }
+  .footer__bottom{
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+}

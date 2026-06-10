@@ -1,0 +1,54 @@
+/* You can add global styles to this file, and also import other style files */
+/* GLOBAL POPUP (MODAL) STYLES */
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}
+
+.popup-box {
+  width: min(480px, 92vw);
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 16px;
+}
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tabs button {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  background: #f7f9fc; /* pale white */
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tabs button.active {
+  background: #1e88e5; /* blue */
+  color: #fff;
+  border-color: #1e88e5;
+}
+
+.page {
+  flex: 1 0 auto;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.page {
+  flex: 1 0 auto;
+}
+

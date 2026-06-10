@@ -1,0 +1,24 @@
+<div class="login-container">
+  <h2>Login</h2>
+
+  <input type="text"
+         placeholder="Username"
+         [(ngModel)]="username">
+
+  <input type="password"
+         placeholder="Password"
+         [(ngModel)]="password">
+
+  <button (click)="login()" [disabled]="!username || !password">Login</button>
+
+  
+ @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+  
+<p class="muted small">
+    Don't have an account?
+    <a (click)="goToRegister();$event.preventDefault()">Create one</a>
+  </p>
+
+</div>
